@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Coco Games</title>
+  <link rel="stylesheet" href="game style test.css">
+  <script defer src="game interaction test.js"></script>
+</head>
+<body>
+
+  <!-- ================= NAVIGATION ================= FIX-->
+  <nav class="navbar">
+    <div class="logo"><h1>Coco Games</h1></div>
+    <ul class="nav-links">
+      <li><a href="#" data-page="home-page">Home</a></li>
+      <li><a href="#" data-page="games-page">Games</a></li>
+      <li><a href="#" data-page="about-page">About</a></li>
+      <li><a href="#" data-page="wishlist-page">Wishlist <span id="wishlist-count" class="badge">0</span></a></li>
+      <li><a href="#" data-page="cart-page">Cart <span id="cart-count" class="badge">0</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- ================= HOME PAGE ================= -->
+  <section id="home-page" class="page active">
+
+    <!-- Hero Carousel -->
+    <div class="hero">
+      <div class="carousel">
+        <button id="prev-slide" class="carousel-btn prev">&#10094;</button>
+        <button id="next-slide" class="carousel-btn next">&#10095;</button>
+        <div class="carousel-slides"></div>
+        <div id="carousel-dots" class="carousel-dots"></div>
+      </div>
+    </div>
+
+    <!-- Recommended Section -->
+    <div class="recommended-section">
+      <h2>Recommended</h2>
+      <div id="recommended-games" class="game-grid"></div>
+    </div>
+
+    <!-- Newsletter -->
+    <footer class="newsletter">
+      <h3>Subscribe to Our Newsletter</h3>
+      <form id="newsletter-form">
+        <input type="email" id="newsletter-email" placeholder="Enter your email">
+        <button type="submit">Subscribe</button>
+        <p class="form-error" id="newsletter-error"></p>
+      </form>
+    </footer>
+
+  </section>
+
+  <!-- ================= GAMES PAGE ================= -->
+  <section id="games-page" class="page">
+    <h2>All Games</h2>
+    <div class="filters">
+      <input type="text" id="search-bar" placeholder="Search games...">
+      <select id="filter-category">
+        <option value="">All Categories</option>
+        <option value="Action">Action</option>
+        <option value="RPG">RPG</option>
+        <option value="Sports">Sports</option>
+        <option value="Adventure">Adventure</option>
+        <option value="Horror">Horror</option>
+        <option value="Racing">Racing</option>
+      </select>
+      <select id="filter-price">
+        <option value="">All Prices</option>
+        <option value="0-40">$0 - $40</option>
+        <option value="40-80">$40 - $80</option>
+        <option value="80-100">$80 - $100</option>
+      </select>
+      <select id="sort-by">
+        <option value="">Sort By</option>
+        <option value="price">Price</option>
+        <option value="rating">Rating</option>
+        <option value="name">Name</option>
+      </select>
+      <button id="apply-filters">Apply</button>
+      <button id="toggle-view">Toggle Grid/List</button>
+    </div>
+    <div id="games-container" class="game-grid"></div>
+  </section>
+
+  <!-- ================= DETAIL PAGE ================= -->
+  <section id="detail-page" class="page">
+    <div class="detail-container">
+      <div class="detail-images">
+        <img id="main-image" src="" alt="Game Image">
+        <div id="thumbnails" class="thumbnail-row"></div>
+      </div>
+      <div class="detail-info">
+        <h2 id="detail-title"></h2>
+        <p id="detail-description"></p>
+        <ul class="specs">
+          <li><strong>Category:</strong> <span id="detail-category"></span></li>
+          <li><strong>Platform:</strong> PS5</li>
+          <li><strong>Release Date:</strong> <span id="detail-release"></span></li>
+          <li><strong>Rating:</strong> <span id="detail-rating"></span></li>
+        </ul>
+        <button id="add-to-cart">Add to Cart</button>
+        <button id="add-to-wishlist">Add to Wishlist</button>
+      </div>
+    </div>
+    <div class="reviews">
+      <h3>Customer Reviews</h3>
+      <div id="reviews-container"></div>
+    </div>
+  </section>
+
+  <!-- ================= CART PAGE ================= -->
+  <section id="cart-page" class="page">
+    <h2>Your Cart</h2>
+    <div id="cart-items"></div>
+    <div class="cart-summary">
+      <p>Subtotal: $<span id="cart-subtotal">0.00</span></p>
+      <p>Tax (13%): $<span id="cart-tax">0.00</span></p>
+      <p><strong>Total: $<span id="cart-total">0.00</span></strong></p>
+      <button id="checkout-btn">Proceed to Checkout</button>
+    </div>
+  </section>
+
+  <!-- ================= WISHLIST PAGE ================= -->
+  <section id="wishlist-page" class="page">
+    <h2>Your Wishlist</h2>
+    <div id="wishlist-items"></div>
+  </section>
+
+  <!-- ================= CHECKOUT PAGE ================= -->
+  <section id="checkout-page" class="page">
+    <h2>Checkout</h2>
+    <form id="checkout-form">
+      <h3>Personal Information</h3>
+      <input type="email" id="checkout-email" placeholder="Email">
+      <h3>Payment Information</h3>
+      <input type="text" id="card-name" placeholder="Name on Card">
+      <input type="text" id="card-number" placeholder="Card Number (16 digits)">
+      <input type="text" id="expiry-date" placeholder="MM/YY">
+      <input type="text" id="cvv" placeholder="CVV">
+      <button type="submit">Pay Now</button>
+      <div id="checkout-error" class="form-error"></div>
+    </form>
+    <div id="processing-spinner" class="hidden">Processing payment...</div>
+  </section>
+
+  <!-- ================= RECEIPT PAGE ================= -->
+  <section id="receipt-page" class="page">
+    <h2>Order Confirmation</h2>
+    <div id="receipt-details"></div>
+    <button id="continue-shopping">Continue Shopping</button>
+    <button onclick="window.print()">Print Receipt</button>
+  </section>
+
+  <!-- ================= ABOUT PAGE ================= FIX-->
+  <section id="about-page" class="page about">
+    <div class="about-container">
+       <!-- Hero Section -->
+  <div class="about-hero">
+    <h1>About Coco Games</h1>
+    <p>Your Ultimate Destination for Digital Gaming</p>
+  </div>
+    <h2>Our Story</h2>
+    <p>
+      Coco Games was created by passionate gamers who believe that gaming
+      should be accessible, affordable, and exciting. Our platform connects
+      players with the latest releases, best deals, and trending titles
+      across multiple genres.
+    </p>
+    <h2>Our Mission</h2>
+    <p>
+      To deliver a seamless and immersive shopping experience for gamers
+      worldwide while supporting innovation in the gaming industry.
+    </p>
+    <h2>Our Vision</h2>
+    <p>
+      To become the most trusted online destination for digital gaming,
+      known for reliability, community engagement, and customer satisfaction.
+    </p>
+  </div>
+    <h3>Contact Us</h3>
+    <form id="contact-form">
+      <input type="email" id="contact-email" placeholder="Your Email">
+      <textarea id="contact-message" placeholder="Your Message"></textarea>
+      <button type="submit">Send Message</button>
+      <p id="contact-error" class="form-error"></p>
+    </form>
+  </section>
+
+</body>
+</html>
